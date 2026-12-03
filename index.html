@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ANYBODY CAN FIND LOVE (except you) — Interactive VHS Experience</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="room-backdrop">
+    <div class="crt-shell" id="crt-shell">
+      <!-- Authentic CRT glass layers -->
+      <div class="crt-scanlines" aria-hidden="true"></div>
+      <div class="crt-vignette" aria-hidden="true"></div>
+      <div class="crt-grain" aria-hidden="true"></div>
+
+      <!-- Top VHS HUD -->
+      <header class="vhs-hud" id="vhs-hud">
+        <div class="hud-left">
+          <span class="vhs-play" id="hud-mode">PLAY &gt;</span>
+          <span class="hud-stage" id="hud-stage">TAPE 00/08</span>
+        </div>
+        <div class="hud-center">
+          <span class="hud-score" id="hud-score" title="Total Resonance Score / 总分">SCORE 00/16</span>
+        </div>
+        <div class="hud-right">
+          <span class="vhs-time" id="hud-time">SP 0:00:00</span>
+          <button class="hud-btn" id="btn-chapters" title="Chapter Select / 选关">CH</button>
+          <button class="hud-btn" id="btn-mute" title="Toggle Audio / 开关音效">SFX: ON</button>
+        </div>
+      </header>
+
+      <!-- Main Stage Viewport -->
+      <main class="stage-viewport" id="stage-viewport" role="main">
+        <!-- Dynamically mounted by game.js / stages.js -->
+      </main>
+
+      <!-- VHS Transition / NO SIGNAL Overlay -->
+      <div class="vhs-transition hidden" id="vhs-transition" aria-hidden="true">
+        <canvas id="static-canvas"></canvas>
+        <div class="no-signal-label" id="no-signal-label">NO SIGNAL</div>
+        <div class="crt-collapse-line"></div>
+      </div>
+
+      <!-- Stage Result Toast / Intermission Card -->
+      <div class="result-overlay hidden" id="result-overlay">
+        <div class="win95-window result-dialog">
+          <div class="win95-titlebar" id="result-titlebar">
+            <span id="result-window-title">TAPE_LOG.EXE</span>
+            <span class="win95-x">×</span>
+          </div>
+          <div class="win95-body result-body">
+            <div class="result-badge" id="result-badge">PASSED // +1 PT</div>
+            <h2 class="result-headline" id="result-headline">SIGNAL LOCKED</h2>
+            <p class="result-zh" id="result-zh">信号已同步</p>
+            <p class="result-desc" id="result-desc"></p>
+            <p class="result-desc-zh" id="result-desc-zh"></p>
+            <div class="result-actions">
+              <button class="win95-btn primary-btn" id="btn-next-stage">
+                NEXT TAPE &gt; <span class="zh-inline">下一关</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter Select Drawer -->
+      <div class="chapter-modal hidden" id="chapter-modal">
+        <div class="win95-window chapter-dialog">
+          <div class="win95-titlebar">
+            <span>TAPE_INDEX.EXE — Chapter Select / 章节索引</span>
+            <button class="win95-close-btn" id="btn-close-chapters" aria-label="Close">×</button>
+          </div>
+          <div class="win95-body">
+            <p class="chapter-note">
+              Jump to any tape segment to practice or replay.
+              <span class="zh-sub">点击任意磁带片段跳转试玩（完整通关将统计全部8关总分）。</span>
+            </p>
+            <div class="chapter-grid" id="chapter-grid"></div>
+            <div class="chapter-footer">
+              <button class="win95-btn" id="btn-restart-full">
+                REWIND FULL TAPE <span class="zh-inline">从头完整游玩</span>
+              </button>
+              <button class="win95-btn" id="btn-view-ending">
+                VIEW ENDING <span class="zh-inline">查看当前结局</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="stages.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
